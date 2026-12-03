@@ -1,0 +1,48 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Pass Authorization header through to PHP (stripped by Apache on cPanel by default)
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Serve route-specific metadata so search engines see the correct canonical before JavaScript runs
+  RewriteRule ^about/?$ /seo-pages/about.html [L]
+  RewriteRule ^services/?$ /seo-pages/services.html [L]
+  RewriteRule ^work/?$ /seo-pages/work.html [L]
+  RewriteRule ^process/?$ /seo-pages/process.html [L]
+  RewriteRule ^infrastructure/?$ /seo-pages/infrastructure.html [L]
+  RewriteRule ^blog/?$ /seo-pages/blog.html [L]
+  RewriteRule ^blog/professional-website-doubles-credibility/?$ /seo-pages/blog/professional-website-doubles-credibility.html [L]
+  RewriteRule ^blog/why-small-business-needs-website-2026/?$ /seo-pages/blog/why-small-business-needs-website-2026.html [L]
+  RewriteRule ^blog/10-seo-tips-that-work/?$ /seo-pages/blog/10-seo-tips-that-work.html [L]
+  RewriteRule ^blog/choosing-right-domain-name/?$ /seo-pages/blog/choosing-right-domain-name.html [L]
+  RewriteRule ^blog/website-speed-matters/?$ /seo-pages/blog/website-speed-matters.html [L]
+  RewriteRule ^blog/ai-tools-every-entrepreneur-should-know/?$ /seo-pages/blog/ai-tools-every-entrepreneur-should-know.html [L]
+  RewriteRule ^contact/?$ /seo-pages/contact.html [L]
+  RewriteRule ^admin/?$ /legacy-admin.html [L]
+  RewriteRule ^privacy/?$ /seo-pages/privacy.html [L]
+  RewriteRule ^terms/?$ /seo-pages/terms.html [L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
